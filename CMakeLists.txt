@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(QuirewiseArchive VERSION 0.5.0 LANGUAGES C)
+project(QuirewiseArchive VERSION 0.8.0 LANGUAGES C)
 
 # Archive provider. The v0.3 archive readers are absorbed into src/v03 and
 # compiled under the qwarchive_* namespace; there is no bridge, prefix script
