@@ -94,7 +94,7 @@ static int test_seven_zip_lzma(void)
     QwSevenZipCoder coder;
 
     if (!lzma1_size || !lzma2_size) return 0;
-    coder = (QwSevenZipCoder){QWBASE_COMPRESSION_7Z_LZMA1_METHOD,
+    coder = (QwSevenZipCoder){QWLZMA_7Z_LZMA1_METHOD,
                               lzma1_properties,
                               sizeof(lzma1_properties)};
     if (!qwarchive_seven_zip_decode_chain(&coder, 1u, lzma1_stream, lzma1_size,
@@ -104,7 +104,7 @@ static int test_seven_zip_lzma(void)
         return 0;
     }
 
-    coder = (QwSevenZipCoder){QWBASE_COMPRESSION_7Z_LZMA2_METHOD,
+    coder = (QwSevenZipCoder){QWLZMA_7Z_LZMA2_METHOD,
                               lzma2_properties,
                               sizeof(lzma2_properties)};
     if (!qwarchive_seven_zip_decode_chain(&coder, 1u, lzma2_stream, lzma2_size,

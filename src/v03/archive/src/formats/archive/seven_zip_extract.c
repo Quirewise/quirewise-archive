@@ -4,7 +4,7 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
 
 #define SEVEN_ZIP_EXTRACT_MEMORY_LIMIT (256u * 1024u * 1024u)
 #define SEVEN_ZIP_EXTRACT_CHUNK_SIZE (64u * 1024u)
@@ -104,7 +104,7 @@ static int seven_zip_emit_entries(const QwSevenZipFilesInfo *files_info,
             entry_size = substream->unpack_size;
             entry_data = decoded + (size_t)data_position;
             if (substream->has_crc) {
-                crc = qwbase_compression_crc32(entry_data, (size_t)entry_size);
+                crc = qwdeflate_crc32(entry_data, (size_t)entry_size);
                 if (crc != substream->crc) return 0;
             }
             data_position += substream->unpack_size;

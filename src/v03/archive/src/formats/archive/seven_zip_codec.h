@@ -1,11 +1,12 @@
 #ifndef QUIREWISE_ARCHIVE_SEVEN_ZIP_CODEC_H
 #define QUIREWISE_ARCHIVE_SEVEN_ZIP_CODEC_H
 
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
+#include "quirewise/lzma/lzma.h"
 
-enum { QW_SEVEN_ZIP_MAX_CODERS = QWBASE_COMPRESSION_7Z_MAX_CODERS };
+enum { QW_SEVEN_ZIP_MAX_CODERS = QWLZMA_7Z_MAX_CODERS };
 
-typedef QwBaseCompression7zCoder QwSevenZipCoder;
+typedef QwLzma7zCoder QwSevenZipCoder;
 
 int qwarchive_seven_zip_decode_chain(const QwSevenZipCoder *coders,
                               size_t coder_count,

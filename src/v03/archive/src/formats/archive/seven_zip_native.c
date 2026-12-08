@@ -2,7 +2,7 @@
 #include "seven_zip_files_info.h"
 #include "seven_zip_streams.h"
 
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
@@ -60,7 +60,7 @@ static int seven_zip_decode_encoded_header(const uint8_t *archive,
             archive, archive_size, next_header_offset, &parsed, decoded,
             (size_t)parsed.unpack_size)) goto done;
     if (parsed.substreams[0].has_crc) {
-        crc = qwbase_compression_crc32(decoded,
+        crc = qwdeflate_crc32(decoded,
                                    (size_t)parsed.substreams[0].unpack_size);
         if (crc != parsed.substreams[0].crc) goto done;
     }
@@ -93,7 +93,7 @@ QwSevenZipHeaderResult qwarchive_seven_zip_header_open(
         memcmp(bytes, signature, sizeof(signature)) != 0) {
         return QW_SEVEN_ZIP_HEADER_INVALID;
     }
-    crc = qwbase_compression_crc32(bytes + 12u, 20u);
+    crc = qwdeflate_crc32(bytes + 12u, 20u);
     if (crc != seven_zip_read_u32_le(bytes + 8u))
         return QW_SEVEN_ZIP_HEADER_INVALID;
     relative_offset = seven_zip_read_u64_le(bytes + 12u);
@@ -108,7 +108,7 @@ QwSevenZipHeaderResult qwarchive_seven_zip_header_open(
     next_header_offset = SEVEN_ZIP_START_HEADER_SIZE +
                          (size_t)relative_offset;
     next_header = bytes + next_header_offset;
-    crc = qwbase_compression_crc32(next_header, (size_t)next_header_size);
+    crc = qwdeflate_crc32(next_header, (size_t)next_header_size);
     if (crc != seven_zip_read_u32_le(bytes + 28u))
         return QW_SEVEN_ZIP_HEADER_INVALID;
     if (!next_header_size)

@@ -1,7 +1,7 @@
 #include "zip_native.h"
 #include "../../core/byte_utils.h"
 
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
 
 #include <limits.h>
 #include <stdlib.h>
@@ -524,13 +524,13 @@ static uint8_t zipcrypto_decrypt_byte(QwZipCrypto *crypto, uint8_t cipher)
 
 static uint32_t zip_crc32(const uint8_t *data, size_t size)
 {
-    return qwbase_compression_crc32(data, size);
+    return qwdeflate_crc32(data, size);
 }
 
 static int zip_inflate_raw(const uint8_t *input, size_t input_size,
                            uint8_t *output, size_t output_size)
 {
-    return qwbase_compression_inflate_raw(input, input_size, output, output_size);
+    return qwdeflate_inflate_raw(input, input_size, output, output_size);
 }
 
 void *qwarchive_zip_reader_extract_to_heap_with_password(QwZipArchive *archive,
@@ -781,7 +781,7 @@ int qwarchive_zip_writer_add_mem(QwZipWriter *writer, const char *archive_name,
         return 0;
     }
     if (compression_level != QW_ZIP_NO_COMPRESSION && size) {
-        compressed_capacity = qwbase_compression_raw_stored_bound(size);
+        compressed_capacity = qwdeflate_raw_stored_bound(size);
         if (compressed_capacity == SIZE_MAX ||
             compressed_capacity > UINT32_MAX) {
             writer->failed = 1;
@@ -789,7 +789,7 @@ int qwarchive_zip_writer_add_mem(QwZipWriter *writer, const char *archive_name,
         }
         compressed = (uint8_t *)malloc(compressed_capacity);
         if (!compressed ||
-            !qwbase_compression_deflate_raw_stored(input, size, compressed,
+            !qwdeflate_deflate_raw_stored(input, size, compressed,
                                                compressed_capacity,
                                                &payload_size)) {
             free(compressed);

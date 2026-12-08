@@ -3,7 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
-#include <quirewise/base/compression.h>
+#include "quirewise/deflate/deflate.h"
 
 enum {
     SEVEN_ZIP_START_HEADER_SIZE = 32u,
@@ -410,12 +410,12 @@ int qwarchive_seven_zip_stream_info_decode(const uint8_t *archive,
         info->pack_size > (uint64_t)(next_header_offset - pack_offset) ||
         info->pack_size > (uint64_t)(archive_size - pack_offset)) return 0;
     packed = archive + pack_offset;
-    crc = qwbase_compression_crc32(packed, (size_t)info->pack_size);
+    crc = qwdeflate_crc32(packed, (size_t)info->pack_size);
     if (info->has_pack_crc && crc != info->pack_crc) return 0;
     if (!qwarchive_seven_zip_decode_chain(info->coders, info->coder_count, packed,
                                    (size_t)info->pack_size, decoded,
                                    decoded_size)) return 0;
-    crc = qwbase_compression_crc32(decoded, decoded_size);
+    crc = qwdeflate_crc32(decoded, decoded_size);
     return !info->has_folder_crc || crc == info->folder_crc;
 }
 
