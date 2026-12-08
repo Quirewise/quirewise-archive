@@ -530,7 +530,8 @@ static uint32_t zip_crc32(const uint8_t *data, size_t size)
 static int zip_inflate_raw(const uint8_t *input, size_t input_size,
                            uint8_t *output, size_t output_size)
 {
-    return qwdeflate_inflate_raw(input, input_size, output, output_size);
+    return qwdeflate_inflate_raw(input, input_size, output, output_size) ==
+           QW_STATUS_OK;
 }
 
 void *qwarchive_zip_reader_extract_to_heap_with_password(QwZipArchive *archive,
@@ -789,9 +790,9 @@ int qwarchive_zip_writer_add_mem(QwZipWriter *writer, const char *archive_name,
         }
         compressed = (uint8_t *)malloc(compressed_capacity);
         if (!compressed ||
-            !qwdeflate_deflate_raw_stored(input, size, compressed,
+            qwdeflate_deflate_raw_stored(input, size, compressed,
                                                compressed_capacity,
-                                               &payload_size)) {
+                                               &payload_size) != QW_STATUS_OK) {
             free(compressed);
             writer->failed = 1;
             return 0;
