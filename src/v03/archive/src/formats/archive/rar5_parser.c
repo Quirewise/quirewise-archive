@@ -2,7 +2,7 @@
 
 #include "../../core/byte_utils.h"
 #include "../../core/crc32.h"
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 
 #include <string.h>
 

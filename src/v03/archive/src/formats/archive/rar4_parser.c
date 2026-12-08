@@ -2,7 +2,7 @@
 #include "rar4_filename_parser.h"
 
 #include "../../core/crc32.h"
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 
 #include <stdlib.h>
 #include <string.h>

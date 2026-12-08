@@ -1,7 +1,7 @@
 #ifndef QUIREWISE_ARCHIVE_RAR4_FILENAME_PARSER_H
 #define QUIREWISE_ARCHIVE_RAR4_FILENAME_PARSER_H
 
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 
 #include <stddef.h>
 #include <stdint.h>

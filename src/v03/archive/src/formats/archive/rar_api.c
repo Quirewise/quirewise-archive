@@ -1,6 +1,6 @@
 #include "quirewise/archive/internal/rar.h"
 
-#include "quirewise/base/status.h"
+#include "quirewise/types/status.h"
 #include "rar4_parser.h"
 #include "rar5_parser.h"
 
