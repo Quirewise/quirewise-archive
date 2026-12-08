@@ -16,7 +16,7 @@ extern "C" {
 #endif
 
 QW_API const QwProvider *quirewise_archive_provider(void);
-QW_API int quirewise_archive_register(QwError *error);
+QW_API QwStatus quirewise_archive_register(QwError *error);
 
 #ifdef __cplusplus
 }

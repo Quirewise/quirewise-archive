@@ -243,7 +243,7 @@ const QwProvider *quirewise_archive_provider(void) {
     return &qw_archive_provider_descriptor;
 }
 
-int quirewise_archive_register(QwError *error) {
+QwStatus quirewise_archive_register(QwError *error) {
     return qw_registry_register(&qw_archive_provider_descriptor, error);
 }
 
