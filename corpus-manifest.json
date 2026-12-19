@@ -1,0 +1,28 @@
+{
+ "schema_version": "1.0",
+ "description": "Quirewise corpus owned by quirewise-archive.",
+ "entries": [
+  {
+   "id": "archive-zip-01",
+   "url": "",
+   "license": "CC0-1.0",
+   "sha256": "c3dd76d7ac77e111ec49e3b17edad398ebe147d69ecb3056eb1b9daf5db623aa",
+   "size": 132,
+   "format": "zip",
+   "category": "ci",
+   "pii": false,
+   "redistribution": "redistributable",
+   "acquired_from": "synthetic",
+   "notes": "v0.4 archive provider: one-entry ZIP listing",
+   "path": "tests/fixtures/sample.zip",
+   "expect": {
+    "read_ok": true,
+    "convert_targets": [
+     "txt",
+     "html",
+     "md"
+    ]
+   }
+  }
+ ]
+}

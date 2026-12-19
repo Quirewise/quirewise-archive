@@ -1,4 +1,4 @@
-#include "quirewise/archive/internal/archive.h"
+#include "quirewise/archive/archive_reader.h"
 
 #include "tar_native.h"
 #include "zip_native.h"

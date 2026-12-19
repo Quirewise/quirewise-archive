@@ -235,7 +235,7 @@ static const QwProvider qw_archive_provider_descriptor = {
     {NULL, 0, QW_VIEW_MASK(QW_VIEW_FLOW), QW_VIEW_MASK(QW_VIEW_FLOW), 0,
      QW_TIER_T3, QW_QUALITY_C, NULL},
     {0, 0, 0, 0, 0, 0, 0},
-    {"conformance/archive", NULL, 0, "reports/archive.json"},
+    {"corpus/quirewise-archive/archive@1.0", NULL, 0, "reports/quirewise-archive/archive.json"},
     NULL,
     0};
 

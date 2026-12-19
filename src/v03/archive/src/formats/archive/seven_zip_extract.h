@@ -1,7 +1,7 @@
 #ifndef QUIREWISE_ARCHIVE_SEVEN_ZIP_EXTRACT_H
 #define QUIREWISE_ARCHIVE_SEVEN_ZIP_EXTRACT_H
 
-#include <quirewise/archive/internal/seven_zip.h>
+#include <quirewise/archive/seven_zip.h>
 
 enum QwSevenZipExtractResult {
     QW_SEVEN_ZIP_EXTRACT_OK = 0,

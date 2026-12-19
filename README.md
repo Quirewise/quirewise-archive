@@ -3,7 +3,9 @@
 Archive container provider for Quirewise: ZIP, TAR, 7z and RAR readers.
 
 CMake target: `Quirewise::Archive`
-Public header: `quirewise/archive/archive.h`
+Public provider header: `quirewise/archive/archive.h`
+Public ZIP/TAR reader API: `quirewise/archive/archive_reader.h`
+Public RAR/7z reader APIs: `quirewise/archive/rar.h`, `quirewise/archive/seven_zip.h`
 
 ## Build
 

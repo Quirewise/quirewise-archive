@@ -83,6 +83,32 @@ else()
         -Wshadow -Wstrict-prototypes -Wmissing-prototypes)
 endif()
 
+include(CMakePackageConfigHelpers)
+install(TARGETS quirewise_archive EXPORT QuirewiseArchiveTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+install(DIRECTORY include/ DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+    PATTERN "internal" EXCLUDE)
+install(FILES LICENSE README.md
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/QuirewiseArchive")
+install(EXPORT QuirewiseArchiveTargets
+    FILE QuirewiseArchiveTargets.cmake
+    NAMESPACE Quirewise::
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseArchive")
+configure_package_config_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/QuirewiseArchiveConfig.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseArchiveConfig.cmake"
+    INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseArchive")
+write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseArchiveConfigVersion.cmake"
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion)
+install(FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseArchiveConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/QuirewiseArchiveConfigVersion.cmake"
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QuirewiseArchive")
+
 if(BUILD_TESTING)
     add_executable(quirewise_archive_test tests/archive_test.c)
     target_compile_features(quirewise_archive_test PRIVATE c_std_11)

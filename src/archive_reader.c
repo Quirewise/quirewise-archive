@@ -5,9 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "quirewise/archive/internal/archive.h"
-#include "quirewise/archive/internal/rar.h"
-#include "quirewise/archive/internal/seven_zip.h"
+#include "quirewise/archive/archive_reader.h"
+#include "quirewise/archive/rar.h"
+#include "quirewise/archive/seven_zip.h"
 
 #include "archive_reader.h"
 

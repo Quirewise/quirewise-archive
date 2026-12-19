@@ -1,4 +1,4 @@
-#include "quirewise/archive/internal/seven_zip.h"
+#include "quirewise/archive/seven_zip.h"
 
 #include "seven_zip_extract.h"
 #include "seven_zip_native.h"

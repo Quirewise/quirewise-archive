@@ -1,7 +1,7 @@
 #include "seven_zip_codec.h"
 #include "zip_native.h"
 
-#include <quirewise/archive/internal/archive.h>
+#include <quirewise/archive/archive_reader.h>
 
 #include <stdio.h>
 #include <stdlib.h>

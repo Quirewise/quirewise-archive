@@ -153,7 +153,7 @@ static inline int qwarchive_image_stream_write(FILE *stream,
 }
 
 int qwarchive_png_write_page_stream_payload(const QwPageDocument *document,
-                                    const QwConvertOptions *options,
+                                    const QwLegacyConvertOptions *options,
                                     FILE *stream,
                                     size_t max_output_bytes,
                                     size_t *out_size,

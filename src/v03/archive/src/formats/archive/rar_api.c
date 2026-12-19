@@ -1,4 +1,4 @@
-#include "quirewise/archive/internal/rar.h"
+#include "quirewise/archive/rar.h"
 
 #include "quirewise/types/status.h"
 #include "rar4_parser.h"
